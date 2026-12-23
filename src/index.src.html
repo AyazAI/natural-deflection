@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Natural Deflection</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A pinball table where the bumpers are alive. Hit a mushroom and it eats, then breeds. Miss it and it starves.">
+<meta property="og:title" content="Natural Deflection">
+<meta property="og:description" content="A pinball table where the bumpers are alive. Hit a mushroom and it eats, then breeds. Miss it and it starves.">
+<meta property="og:image" content="https://ayazai.github.io/natural-deflection/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b32a1f">
+<style>
+/*FONTS*/
+:root{color-scheme:light;--red:#b32a1f;--deep:#7d1712;--cream:#fff3dc;--slug:#ffc62e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--cream);font:700 17px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;position:relative}
+#spots{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{display:grid;grid-template-columns:auto minmax(300px,440px);gap:clamp(24px,5vw,80px);justify-content:center;align-items:center;min-height:100%;padding:12px max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left))}
+#t{display:block;height:calc(100vh - 24px);height:calc(100dvh - 24px);aspect-ratio:540/960;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+h1{font:400 clamp(40px,4.6vw,66px)/.95 Caprasimo,Georgia,serif;margin:0 0 14px}
+p{margin:0}
+#lead{max-width:34ch;margin-bottom:22px}
+#news{font:400 25px/1.15 Caprasimo,Georgia,serif;color:var(--slug);min-height:2.3em;margin-bottom:10px;display:flex;align-items:end}
+#river{display:block;width:100%;height:170px;border-radius:14px;background:var(--deep);cursor:default}
+#nums{display:flex;gap:26px;margin:14px 0 18px;font-size:15px}
+#nums b{display:block;font:400 30px/1 Caprasimo,Georgia,serif}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:900 16px/1 Nunito,system-ui,sans-serif;color:var(--deep);background:var(--cream);border:0;border-radius:99px;min-height:46px;padding:0 20px;cursor:pointer;box-shadow:0 4px 0 var(--deep)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+button:focus-visible{outline:3px solid var(--slug);outline-offset:3px}
+button.big{background:var(--slug)}
+button.quiet{background:none;box-shadow:none;color:var(--cream);text-decoration:underline;text-underline-offset:4px;padding:0 8px}
+#hint{font-size:15px;margin-top:14px;opacity:.95}
+#hint .touch{display:none}
+@media(pointer:coarse){#hint .keys{display:none}#hint .touch{display:inline}}
+@media(max-width:420px){button{padding:0 15px}}
+@media(max-height:560px){main{align-items:start}}
+@media(max-aspect-ratio:1/1){
+ main{display:flex;flex-direction:column;gap:8px;padding:10px max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left));align-items:center;justify-content:flex-start}
+ #side{display:contents}
+ h1{order:-3;font-size:clamp(28px,8vw,48px);margin:0;text-align:center}
+ #lead{order:3;margin:14px 0 6px;max-width:44ch}
+ #news{order:-1;font-size:19px;min-height:1.2em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+ #t{height:min(calc(100dvh - 158px),calc((100vw - 32px)*1.7778))}
+ .row{justify-content:center}
+ #river{order:5}#nums{order:4;margin:12px 0}#hint{order:6}
+}
+</style>
+</head>
+<body>
+<canvas id="spots" aria-hidden="true"></canvas>
+<main>
+<canvas id="t" width="540" height="960" role="img" aria-label="A pinball table with living mushrooms for bumpers"></canvas>
+<section id="side">
+<h1>Natural Deflection</h1>
+<p id="lead">The bumpers on this pinball table are alive. Hit a mushroom and it eats, then breeds. Miss it and it starves.</p>
+<p id="news" aria-live="off"></p>
+<canvas id="river" role="img" aria-label="Which families hold how much of the table, ball by ball"></canvas>
+<div id="nums"><span><b id="n1">0</b>balls so far</span><span><b id="n2">0</b>hits this ball</span><span><b id="n3">0</b>your best ball</span></div>
+<div class="row"><button id="play" class="big">Play</button><button id="skip">Skip 25 balls</button><button id="link">Copy link</button></div>
+<div class="row"><button id="fresh" class="quiet">New table</button><button id="mute" class="quiet">Sound off</button></div>
+<p id="hint"><span class="keys">Left and right arrow keys flip. Point at a mushroom to meet it.</span><span class="touch">Tap the left or right half of the table to flip. While it plays itself, tap a mushroom to meet it.</span></p>
+</section>
+</main>
+<script>
+/*ENGINE*/
+</script>
+<script>
+/*PAGE*/
+</script>
+</body>
+</html>
